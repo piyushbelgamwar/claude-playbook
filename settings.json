@@ -1,0 +1,118 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run test)",
+      "Bash(npm run test *)",
+      "Bash(npm test)",
+      "Bash(npm test *)",
+      "Bash(npm ci)",
+      "Bash(ng lint *)",
+      "Bash(ng test *)",
+      "Bash(ng build *)",
+      "Bash(npx ng test *)",
+      "Bash(npx ng lint *)",
+      "Bash(npx playwright test *)",
+      "Bash(mvn test *)",
+      "Bash(mvn -q test *)",
+      "Bash(mvn -q verify *)",
+      "Bash(mvn verify *)",
+      "Bash(./mvnw test *)",
+      "Bash(./mvnw -q test *)",
+      "Bash(./mvnw -q verify *)",
+      "Bash(./gradlew test *)",
+      "Bash(./gradlew check *)",
+      "Bash(gradle test *)",
+      "Bash(pytest *)",
+      "Bash(python -m pytest *)",
+      "Bash(python3 -m pytest *)",
+      "Bash(ruff *)",
+      "Bash(ruff check *)",
+      "Bash(black *)",
+      "Bash(black --check *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch --show-current)",
+      "Bash(git rev-parse *)",
+      "Bash(git ls-files *)",
+      "Bash(git blame *)"
+    ],
+    "ask": [
+      "Bash(aws *)",
+      "Bash(awscurl *)",
+      "Bash(curl *amazonaws.com*)",
+      "Bash(wget *amazonaws.com*)",
+      "Bash(sam deploy *)",
+      "Bash(cdk deploy *)",
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(deck gateway sync *)",
+      "Bash(deck gateway apply *)",
+      "Bash(deck sync *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/.aws/credentials)",
+      "Read(**/.aws/credentials)",
+      "Read(**/credentials.json)",
+      "Read(**/id_rsa)",
+      "Read(**/id_ed25519)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(aws iam *)",
+      "Bash(aws s3 rm *)",
+      "Bash(aws s3 rb *)",
+      "Read(**/.aws/config)",
+      "Read(**/*.pem)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Bash(deck gateway reset *)",
+      "Bash(deck reset *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-secrets.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/readonly-reviewer-bash.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.sh",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

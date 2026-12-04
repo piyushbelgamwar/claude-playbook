@@ -1,0 +1,6 @@
+# Restrict changes to these standards. Replace the owners below with the
+# GitLab usernames or group of your 2–3 Claude Code champions before first use.
+#
+# GitLab docs: https://docs.gitlab.com/user/project/codeowners/
+
+* @REPLACE_ME/claude-champions

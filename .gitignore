@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+*.iml
+CLAUDE.local.md
+.claude/settings.local.json
+*.zip

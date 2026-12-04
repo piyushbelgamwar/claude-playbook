@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(aws *)",
+      "Bash(awscurl *)",
+      "Bash(curl *amazonaws.com*)",
+      "Bash(wget *amazonaws.com*)",
+      "Bash(sam deploy *)",
+      "Bash(cdk deploy *)",
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)"
+    ]
+  }
+}
